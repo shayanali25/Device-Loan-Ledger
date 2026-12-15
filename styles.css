@@ -1,0 +1,240 @@
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #1a202c;
+  --text-muted: #4a5568;
+  --border: #e2e8f0;
+  --input-border: #cbd5e0;
+  --input-bg: #ffffff;
+  --banner-bg: #ebf8ff;
+  --banner-border: #90cdf4;
+  --banner-text: #2b6cb0;
+  --btn-secondary-bg: #1e293b;
+  --btn-secondary-text: #ffffff;
+  --btn-checkin-bg: #e2e8f0;
+  --btn-checkin-text: #1a202c;
+  --badge-in-bg: #c6f6d5;
+  --badge-in-text: #22543d;
+  --badge-out-bg: #fed7d7;
+  --badge-out-text: #742a2a;
+  --overdue-bg: #fff5f5;
+  --overdue-border: #feb2b2;
+  color-scheme: light;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --input-border: #475569;
+  --input-bg: #0f172a;
+  --banner-bg: #172554;
+  --banner-border: #1d4ed8;
+  --banner-text: #93c5fd;
+  --btn-secondary-bg: #334155;
+  --btn-secondary-text: #f1f5f9;
+  --btn-checkin-bg: #334155;
+  --btn-checkin-text: #f1f5f9;
+  --badge-in-bg: #064e3b;
+  --badge-in-text: #6ee7b7;
+  --badge-out-bg: #7f1d1d;
+  --badge-out-text: #fca5a5;
+  --overdue-bg: #450a0a;
+  --overdue-border: #991b1b;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 16px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.banner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--banner-bg);
+  border: 1px solid var(--banner-border);
+  color: var(--banner-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.hidden {
+  display: none;
+}
+
+.inventory-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.device-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.device-meta {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+.badge-in {
+  background: var(--badge-in-bg);
+  color: var(--badge-in-text);
+}
+
+.badge-out {
+  background: var(--badge-out-bg);
+  color: var(--badge-out-text);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.btn {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-theme {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+
+.btn-checkin {
+  background: var(--btn-checkin-bg);
+  color: var(--btn-checkin-text);
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.audit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.overdue-results {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.overdue-item {
+  background: var(--overdue-bg);
+  border: 1px solid var(--overdue-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+}
