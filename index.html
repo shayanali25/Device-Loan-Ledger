@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Device Loan Ledger</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>Device Loan Ledger</h1>
+          <p>Track office equipment checkouts, returns, and overdue items.</p>
+        </div>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="btn btn-theme"
+          aria-label="Toggle dark mode"
+        >
+          Dark Mode
+        </button>
+      </header>
+
+      <div id="status-banner" class="banner hidden" role="status"></div>
+
+      <section class="card">
+        <h2>Equipment Inventory</h2>
+        <div id="inventory-list" class="inventory-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Check Out a Device</h2>
+        <form id="checkout-form" class="stack">
+          <label>
+            Select Device
+            <select id="asset-select" required></select>
+          </label>
+          <label>
+            Borrower Name
+            <input
+              type="text"
+              id="borrower-name"
+              placeholder="e.g. Ali Raza"
+              required
+            />
+          </label>
+          <label>
+            Borrower Email
+            <input
+              type="email"
+              id="borrower-email"
+              placeholder="e.g. ali@company.com"
+              required
+            />
+          </label>
+          <label>
+            Return Due Date
+            <input type="date" id="due-date" required />
+          </label>
+          <button type="submit" class="btn btn-primary">
+            Check Out Device
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Overdue Audit</h2>
+        <div class="audit-row">
+          <label>
+            Check As Of Date
+            <input type="date" id="audit-date" />
+          </label>
+          <button type="button" id="audit-btn" class="btn btn-secondary">
+            Find Overdue
+          </button>
+        </div>
+        <div id="overdue-list" class="overdue-results"></div>
+      </section>
+    </main>
+
+    <script src="ledger.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
