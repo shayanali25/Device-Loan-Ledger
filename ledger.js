@@ -196,6 +196,37 @@ function checkinDevice(ledger, assetTag) {
   };
 }
 
+function addDevice(ledger, assetTag, type) {
+  const updatedLedger = loadLedger(serializeLedger(ledger));
+  const cleanTag = String(assetTag).trim();
+  const cleanType = String(type).trim();
+
+  if (!cleanTag) {
+    return { ledger: updatedLedger, message: "Asset tag is required." };
+  }
+  if (!cleanType) {
+    return { ledger: updatedLedger, message: "Device type is required." };
+  }
+  if (Object.hasOwn(updatedLedger, cleanTag)) {
+    return {
+      ledger: updatedLedger,
+      message: `Asset #${cleanTag} already exists.`,
+    };
+  }
+
+  updatedLedger[cleanTag] = {
+    type: cleanType,
+    status: "CheckedIn",
+    borrower: { name: "", email: "" },
+    dueDate: "",
+  };
+
+  return {
+    ledger: updatedLedger,
+    message: `Added #${cleanTag} (${cleanType}) to inventory.`,
+  };
+}
+
 function toComparableNumber(dateStr) {
   const parts = dateStr.split("/");
   const month = parts[0];

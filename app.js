@@ -8,6 +8,9 @@ const auditDateInput = document.getElementById("audit-date");
 const auditBtn = document.getElementById("audit-btn");
 const overdueList = document.getElementById("overdue-list");
 const themeToggle = document.getElementById("theme-toggle");
+const addDeviceForm = document.getElementById("add-device-form");
+const newAssetTagInput = document.getElementById("new-asset-tag");
+const newDeviceTypeInput = document.getElementById("new-device-type");
 
 function applyTheme(theme) {
   const isDark = theme === "dark";
@@ -121,6 +124,27 @@ checkoutForm.addEventListener("submit", (e) => {
   renderLedger();
   runOverdueAudit();
 });
+
+if (addDeviceForm) {
+  addDeviceForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const result = addDevice(
+      currentLedger,
+      newAssetTagInput.value,
+      newDeviceTypeInput.value,
+    );
+
+    currentLedger = result.ledger;
+    showBanner(result.message);
+
+    if (Object.hasOwn(currentLedger, newAssetTagInput.value.trim())) {
+      addDeviceForm.reset();
+    }
+
+    renderLedger();
+  });
+}
 
 auditBtn.addEventListener("click", runOverdueAudit);
 
