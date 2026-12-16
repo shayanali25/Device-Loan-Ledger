@@ -1,8 +1,17 @@
 # Device Loan Ledger
 
-Vanilla JavaScript IT asset tracking and overdue audit engine with a mobile-friendly UI and dark mode toggle.
+A lightweight, browser-based IT asset-loan and overdue-audit tracker built with vanilla JavaScript, HTML5, and CSS3.
 
 **Live Demo:** https://shayanali25.github.io/Device-Loan-Ledger/
+
+## Overview & Utility
+Small IT teams, labs, and office admins often track loaned laptops, test devices, and peripherals in ad-hoc spreadsheets—where entries get overwritten, devices get double-booked, and text-formatted dates make overdue checks error-prone.
+
+**Device Loan Ledger** models a structured equipment-lending workflow with built-in state guardrails:
+- Prevents checking out hardware that is already assigned or referencing invalid asset tags.
+- Clears borrower and due-date metadata cleanly upon check-in.
+- Flags and sorts overdue equipment chronologically as of any selected audit date.
+- Separates core ledger/audit logic (`ledger.js`) from DOM rendering and UI state (`app.js`).
 
 ## Features
 - **Checkout & Check-In State Management:** Validates asset tags and prevents checking out a device that is already checked out, while resetting borrower and due-date fields on check-in.
